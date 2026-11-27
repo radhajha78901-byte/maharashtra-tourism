@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel and Tourism in Maharashtra</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f4f8f3, #eaf3ed);
+    color: #26352b;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #064e3b, #13845d, #1b9b70);
+    color: white;
+    text-align: center;
+    padding: 65px 18px;
+    box-shadow: 0 4px 15px #00000020;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 17px;
+    margin: 5px;
+}
+
+nav {
+    background: #073f30;
+    padding: 15px 8px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 10px #00000020;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    margin: 5px 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffd166;
+    transform: translateY(-2px);
+}
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section {
+    padding: 42px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #086044;
+    font-size: 30px;
+    margin-bottom: 28px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 4px;
+    background: #d5a63c;
+    margin: 10px auto 0;
+    border-radius: 10px;
+}
+
+.intro, .info-box {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.intro p, .info-box p {
+    margin-bottom: 12px;
+}
+
+.destination-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    width: 100%;
+}
+
+.destination-card {
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #00000018;
+    border: 1px solid #e0eae3;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px #00000022;
+}
+
+/* SAME SIZE FRAME FOR ALL 15 IMAGES */
+
+.photo-frame {
+    position: relative;
+    width: 78%;
+    max-width: 780px;
+    height: 320px;
+    margin: 28px auto 0;
+    background: #e7eee9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 7px solid white;
+    border-bottom: 4px solid #13845d;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px #00000018;
+    isolation: isolate;
+}
+
+.photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background-image: var(--photo-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(18px);
+    opacity: 0.9;
+    z-index: -1;
+}
+
+/* CENTERED IMAGE - NO CROPPING */
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background: transparent;
+}
+
+.image-error {
+    position: absolute;
+    background: #ffffffdd;
+    color: #39483e;
+    padding: 12px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.card-content {
+    padding: 25px 28px;
+}
+
+.card-content h3 {
+    color: #08734f;
+    font-size: 25px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e4eee7;
+    padding-bottom: 10px;
+}
+
+.card-content h4 {
+    color: #b07816;
+    margin-top: 16px;
+    margin-bottom: 5px;
+    font-size: 17px;
+}
+
+.card-content p {
+    margin-bottom: 8px;
+    color: #39483e;
+}
+
+.info-box h3 {
+    color: #08734f;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: linear-gradient(135deg, #073f30, #086044);
+    color: white;
+    text-align: center;
+    padding: 30px 12px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 6px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 45px 15px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    header p {
+        font-size: 15px;
+    }
+
+    nav {
+        padding: 10px 5px;
+    }
+
+    nav a {
+        font-size: 13px;
+        margin: 5px 6px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .card-content {
+        padding: 18px;
+    }
+
+    .card-content h3 {
+        font-size: 21px;
+    }
+
+    .intro, .info-box {
+        padding: 20px;
+    }
+
+    .photo-frame {
+        width: 92%;
+        height: 260px;
+        margin: 20px auto 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Travel and Tourism in Maharashtra</h1>
+    <p>Explore the Beauty, History, Heritage and Culture of Maharashtra</p>
+    <p>Discover 15 Famous Tourist Destinations</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#food">Famous Food</a>
+    <a href="#culture">Culture</a>
+    <a href="#importance">Importance</a>
+    <a href="#visit">Best Time</a>
+</nav>
+
+<div class="container">
+
+<section id="home">
+    <h2 class="section-title">Welcome to Maharashtra</h2>
+    <div class="intro">
+        <p>
+        Maharashtra is one of India's most beautiful and culturally rich
+        states. Its capital is Mumbai. Formed on 1st May 1960, it is famous
+        for historical forts, ancient caves, beaches, hill stations,
+        temples and rich traditions.
+        </p>
+        <p>
+        Maharashtra offers natural beauty, history, spirituality and
+        modern city life. Its landscape stretches from the Sahyadri
+        mountain ranges to the Konkan coastline.
+        </p>
+    </div>
+</section>
+
+<section id="destinations">
+<h2 class="section-title">Top 15 Tourist Destinations of Maharashtra</h2>
+<div class="destination-grid" id="destinationGrid"></div>
+</section>
+
+<section id="food">
+<h2 class="section-title">Famous Food of Maharashtra</h2>
+<div class="info-box">
+<p>
+Maharashtra is famous for Vada Pav, Misal Pav, Pav Bhaji, Puran Poli,
+Modak, Thalipeeth, Sabudana Khichdi and Bharli Vangi. Different
+regions have their own special dishes, spices and cooking styles.
+</p>
+</div>
+</section>
+
+<section id="culture">
+<h2 class="section-title">Culture and Festivals</h2>
+<div class="info-box">
+<p>
+Marathi is the main language of Maharashtra. Ganesh Chaturthi,
+Gudi Padwa, Diwali, Makar Sankranti and Dahi Handi are celebrated
+with enthusiasm. Lavani, Tamasha, folk dances, traditional music,
+art and literature are important parts of its rich cultural heritage.
+</p>
+</div>
+</section>
+
+<section id="importance">
+<h2 class="section-title">Importance of Tourism</h2>
+<div class="info-box">
+<p>
+Tourism creates employment and supports hotels, restaurants,
+transport and local businesses. It also helps preserve historical
+monuments, cultural heritage and natural beauty.
+</p>
+</div>
+</section>
+
+<section id="visit">
+<h2 class="section-title">Best Time to Visit Maharashtra</h2>
+<div class="info-box">
+<p>
+October to March is generally ideal for exploring Maharashtra.
+June to September is beautiful for waterfalls, green valleys
+and hill stations. Coastal visits should consider local weather
+and sea conditions.
+</p>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Conclusion</h2>
+<div class="info-box">
+<p>
+Maharashtra offers history, spirituality, adventure, nature and
+culture. From Mumbai's Gateway of India to Tarkarli's peaceful
+beaches, every destination has its own beauty. Its monuments,
+landscapes, food and festivals make it a wonderful state to explore.
+</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p><strong>Travel and Tourism in Maharashtra</strong></p>
+<p>Created by: Radha Jha</p>
+<p>Website Designed Using HTML and CSS</p>
+<p>© 2026 Maharashtra Tourism Project</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+const destinations = [
+
+{
+name:"Mumbai",
+subtitle:"The City of Dreams",
+location:"Mumbai, Maharashtra",
+image:"https://ritamdigital.com/api/media/file/wp-content-uploads-2025-11-mumbai-prayagraj.jpg",
+history:"Mumbai is the capital of Maharashtra and a major financial and cultural centre. It developed as an important port and business city.",
+attractions:"Gateway of India, Marine Drive, CST, Elephanta Caves and Juhu Beach.",
+activities:"Enjoy sea views, visit museums, explore historical buildings and local markets.",
+food:"Vada Pav, Pav Bhaji, Bombay Sandwich and Bhel Puri.",
+special:"Mumbai is known as the City of Dreams and is home to India's film industry."
+},
+
+{
+name:"Pune",
+subtitle:"The Cultural City",
+location:"Pune, Maharashtra",
+image:"https://3.bp.blogspot.com/-Jpc5ByeeshA/VNsCRXkYQ4I/AAAAAAAACAM/aJpoxjahl24/s1600/Shaniwar%2BWada%2BGate.jpg",
+history:"Pune has a rich history connected with the Maratha Empire, Chhatrapati Shivaji Maharaj and the Peshwa period.",
+attractions:"Shaniwar Wada, Aga Khan Palace, Sinhagad Fort, Dagdusheth Temple and Saras Baug.",
+activities:"Explore forts, museums, gardens, cultural events and markets.",
+food:"Misal Pav, Mastani, Bhakarwadi and Puran Poli.",
+special:"Pune is famous for education, history and culture. It is called the Oxford of the East."
+},
+
+{
+name:"Mahabaleshwar",
+subtitle:"Beautiful Hill Station",
+location:"Satara District, Maharashtra",
+image:"https://cdn1.tripoto.com/media/filter/tst/img/632849/TripDocument/1530258863_venna_lake_mahabaleshwar_boating.jpg.webp",
+history:"Mahabaleshwar is a popular Western Ghats hill station known for its pleasant climate, valleys and strawberry farms.",
+attractions:"Venna Lake, Arthur's Seat, Elephant's Head Point, Wilson Point and Pratapgad Fort.",
+activities:"Enjoy boating, sightseeing, nature walks and valley views.",
+food:"Fresh strawberries, strawberry cream and local food.",
+special:"Mahabaleshwar is famous for green hills, viewpoints and strawberries."
+},
+
+{
+name:"Lonavala",
+subtitle:"The Green Paradise",
+location:"Pune District, Maharashtra",
+image:"https://upload.wikimedia.org/wikipedia/commons/7/72/Bhushi_Dam_-_Lonavala.jpg",
+history:"Lonavala is a scenic hill station in the Sahyadri ranges, famous for green landscapes, forts and waterfalls.",
+attractions:"Bhushi Dam, Tiger Point, Lion's Point, Karla Caves and Lohagad Fort.",
+activities:"Enjoy sightseeing, nature walks, viewpoints and waterfalls.",
+food:"Chikki, fudge, roasted corn and local snacks.",
+special:"Lonavala is beautiful during the monsoon and famous for chikki."
+},
+
+{
+name:"Ajanta Caves",
+subtitle:"Ancient Buddhist Heritage",
+location:"Chhatrapati Sambhajinagar District, Maharashtra",
+image:"https://static.wixstatic.com/media/86e751_8c6991fd0697462b9187f38ac70fcc83~mv2.jpg/v1/fill/w_1920%2Ch_1280%2Cal_c%2Cq_90/IMG_8584.JPG",
+history:"Ajanta Caves are ancient Buddhist rock-cut caves known for paintings, sculptures and architecture.",
+attractions:"Ancient cave monasteries, Buddha sculptures, murals and rock-cut architecture.",
+activities:"Explore caves, admire paintings and learn about Buddhist traditions.",
+food:"Local Maharashtrian food is available nearby.",
+special:"Ajanta is a UNESCO World Heritage Site famous for ancient Buddhist art."
+},
+
+{
+name:"Ellora Caves",
+subtitle:"Rock-Cut Architecture",
+location:"Verul, Maharashtra",
+image:"https://blog.novatr.com/hs-fs/hubfs/An%20image%20showing%20a%20detailed%20rock-cut%20structure%20highlighting%20Kailash%20temple%20architecture%20at%20Ellora.jpg?height=1024&name=An+image+showing+a+detailed+rock-cut+structure+highlighting+Kailash+temple+architecture+at+Ellora.jpg&width=1536",
+history:"Ellora features Buddhist, Hindu and Jain rock-cut caves reflecting ancient Indian architecture.",
+attractions:"Kailasa Temple, Buddhist caves, Hindu caves and Jain caves.",
+activities:"Explore caves, admire sculptures and discover ancient architecture.",
+food:"Traditional Maharashtrian food is available nearby.",
+special:"Ellora is a UNESCO World Heritage Site, famous for the Kailasa Temple."
+},
+
+{
+name:"Alibaug",
+subtitle:"Beautiful Coastal Destination",
+location:"Raigad District, Maharashtra",
+image:"https://upload.wikimedia.org/wikipedia/commons/e/e6/Kolaba_Fort_-_Alibag.JPG",
+history:"Alibaug is a coastal town known for beaches, historic forts and its connection with Konkan history.",
+attractions:"Alibaug Beach, Kolaba Fort, Nagaon Beach, Kihim Beach and Varsoli Beach.",
+activities:"Enjoy beach walks, sightseeing, coastal views and historic forts.",
+food:"Fresh seafood, Konkani dishes and coconut-based food.",
+special:"Alibaug is a popular coastal holiday destination near Mumbai."
+},
+
+{
+name:"Nashik",
+subtitle:"The Holy City",
+location:"Nashik, Maharashtra",
+image:"https://upload.wikimedia.org/wikipedia/commons/1/12/Trimbakeshwar_Temple-Nashik-Maharashtra-1.jpg",
+history:"Nashik is a religious and cultural city on the Godavari River, associated with the Ramayana.",
+attractions:"Trimbakeshwar Temple, Panchavati, Sula Vineyards, Pandav Leni and Ramkund.",
+activities:"Visit temples, explore historical places and enjoy scenic views.",
+food:"Misal Pav, Maharashtrian thali and local snacks.",
+special:"Nashik is famous for the Kumbh Mela, temples and vineyards."
+},
+
+{
+name:"Kolhapur",
+subtitle:"City of Traditions",
+location:"Kolhapur, Maharashtra",
+image:"https://images.bhaskarassets.com/web2images/521/2021/05/15/ambabai-temple-kolhapur_1621082911.jpg",
+history:"Kolhapur is a historic city known for royal heritage, temples and traditional arts.",
+attractions:"Mahalaxmi Temple, New Palace, Rankala Lake and Panhala Fort.",
+activities:"Visit temples, explore palaces and discover local handicrafts.",
+food:"Kolhapuri Misal, Tambda Rassa and Pandhra Rassa.",
+special:"Kolhapur is famous for Kolhapuri chappals, spicy food and Mahalaxmi Temple."
+},
+
+{
+name:"Ganpatipule",
+subtitle:"Temple and Beach",
+location:"Ratnagiri District, Maharashtra",
+image:"https://static.wixstatic.com/media/b4110a_2e319ff5a72c43c491ca193abda17b09~mv2.jpg/v1/fill/w_980%2Ch_572%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/b4110a_2e319ff5a72c43c491ca193abda17b09~mv2.jpg",
+history:"Ganpatipule is a peaceful coastal destination famous for its Ganpati temple and Arabian Sea.",
+attractions:"Swayambhu Ganpati Temple, Ganpatipule Beach and coastal viewpoints.",
+activities:"Visit the temple, enjoy beach scenery and explore the Konkan coast.",
+food:"Kokum sherbet, coconut-based dishes and Konkani food.",
+special:"Ganpatipule is known for its naturally formed Ganpati idol and beach."
+},
+
+{
+name:"Shirdi",
+subtitle:"Land of Sai Baba",
+location:"Ahilyanagar District, Maharashtra",
+image:"https://images.mid-day.com/images/images/2023/mar/Saibaba-trust-2_d.jpg",
+history:"Shirdi is a famous pilgrimage town associated with Shri Sai Baba and his teachings.",
+attractions:"Sai Baba Samadhi Mandir, Dwarkamai, Chavadi and Lendi Baug.",
+activities:"Visit the temple and explore places connected with Sai Baba.",
+food:"Vegetarian meals and local Maharashtrian food.",
+special:"Shirdi is known for faith, devotion, patience and unity."
+},
+
+{
+name:"Nagpur",
+subtitle:"The Orange City",
+location:"Nagpur, Maharashtra",
+image:"https://media.assettype.com/outlooktraveller/2024-02/dc94b0a8-5166-474a-a81e-7b75729a4d78/shutterstock_2314852377.jpg?auto=format%2Ccompress%26enlarge=true%26fit=max%26h=675%26w=1200",
+history:"Nagpur is an important city in eastern Maharashtra, known for culture, education and trade.",
+attractions:"Deekshabhoomi, Zero Mile Stone, Futala Lake, Sitabuldi Fort and Maharajbagh Zoo.",
+activities:"Explore monuments, lakes, local markets and historical places.",
+food:"Nagpur oranges, Saoji cuisine and local snacks.",
+special:"Nagpur is known as the Orange City. Deekshabhoomi is an important landmark."
+},
+
+{
+name:"Matheran",
+subtitle:"A Peaceful Hill Station",
+location:"Raigad District, Maharashtra",
+image:"https://www.trawell.in/admin/images/upload/197083436Matheran_Panorama_Point_Main.jpg",
+history:"Matheran is a hill station in the Western Ghats, famous for forests, peaceful paths and viewpoints.",
+attractions:"Charlotte Lake, Panorama Point, Echo Point, Louisa Point and Toy Train.",
+activities:"Enjoy nature walks, sightseeing and scenic viewpoints.",
+food:"Local snacks, chikki and Maharashtrian food.",
+special:"Matheran is an eco-sensitive hill station where motor vehicles are restricted in much of the town."
+},
+
+{
+name:"Ratnagiri",
+subtitle:"The Beautiful Konkan Coast",
+location:"Ratnagiri, Maharashtra",
+image:"https://media.assettype.com/outlooktraveller/2024-09-03/3ss1t63j/shutterstock_2492430849.jpg?auto=format%2Ccompress%26dpr=1.0%26fit=max%26format=webp%26w=1200",
+history:"Ratnagiri is a coastal district known for beaches, forts, Alphonso mangoes and Konkan heritage.",
+attractions:"Ratnadurg Fort, Ganpatipule Beach, Thiba Palace, Bhatye Beach and Jaigad Fort.",
+activities:"Explore beaches, forts, coastal scenery and villages.",
+food:"Alphonso mangoes, sol kadhi, fish curry and Konkani dishes.",
+special:"Ratnagiri is famous for Alphonso mangoes and peaceful beaches."
+},
+
+{
+name:"Tarkarli",
+subtitle:"A Beautiful Beach Destination",
+location:"Sindhudurg District, Maharashtra",
+image:"https://www.holidify.com/images/cmsuploads/compressed/pexels-photo-457882_20190321170906.jpeg",
+history:"Tarkarli is a coastal village famous for clear waters, sandy beaches and nearby Sindhudurg Fort.",
+attractions:"Tarkarli Beach, Devbag Beach, Sindhudurg Fort and Karli River.",
+activities:"Enjoy beach views, coastal sightseeing and local culture.",
+food:"Malvani fish curry, sol kadhi and Konkani dishes.",
+special:"Tarkarli is known for its beautiful coastline and clear waters."
+}
+
+];
+
+/* DISPLAY ALL 15 DESTINATIONS */
+
+const grid = document.getElementById("destinationGrid");
+
+if (grid) {
+
+destinations.forEach((place, index) => {
+
+    const card = document.createElement("div");
+    card.className = "destination-card";
+
+    const photoFrame = document.createElement("div");
+    photoFrame.className = "photo-frame";
+
+    photoFrame.style.setProperty(
+        "--photo-bg",
+        "url(" + JSON.stringify(place.image) + ")"
+    );
+
+    const img = document.createElement("img");
+    img.src = place.image;
+    img.alt = place.name + " - " + place.subtitle;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    img.onerror = function() {
+        this.style.display = "none";
+
+        const message = document.createElement("p");
+        message.className = "image-error";
+        message.textContent = "Image unavailable. Please check the image link.";
+        photoFrame.appendChild(message);
+    };
+
+    photoFrame.appendChild(img);
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    content.innerHTML = `
+        <h3>${index + 1}. ${place.name} – ${place.subtitle}</h3>
+        <p><strong>Location:</strong> ${place.location}</p>
+
+        <h4>History</h4>
+        <p>${place.history}</p>
+
+        <h4>Main Attractions</h4>
+        <p>${place.attractions}</p>
+
+        <h4>Activities</h4>
+        <p>${place.activities}</p>
+
+        <h4>Famous Food</h4>
+        <p>${place.food}</p>
+
+        <h4>Speciality</h4>
+        <p>${place.special}</p>
+    `;
+
+    card.appendChild(photoFrame);
+    card.appendChild(content);
+    grid.appendChild(card);
+
+});
+
+} else {
+    console.error("Destination grid not found.");
+}
+
+});
+</script>
+
+</body>
+</html>
